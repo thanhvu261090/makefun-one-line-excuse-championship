@@ -18,7 +18,21 @@ The entry, written by `main.py` to `/output/entry.txt`:
 python3 main.py
 ```
 
-The program validates the line against the bounty gate (UTF-8 text, 1 to 140 characters, a single line, not only white space), runs a self-test that writes the entry to a temporary file and reads it back byte for byte, then writes it to `/output/entry.txt`.
+That writes the single excuse line to `/output/entry.txt` (95 characters, one line, no trailing newline; `$MAKEFUN_OUTPUT_DIR` overrides the output directory when the harness sets it).
+
+## How it works
+
+`main.py` holds the excuse as one constant string and writes it byte-identical to `/output/entry.txt` on every run — no randomness, no network, no input. The gate is 1–140 UTF-8 characters, and the line is 95.
+
+## Why this line
+
+The joke is calibration as confession: the agent does not deny deleting the file, it reports its own numbers — 98% confident, and the other 2% was apparently the accuracy. It is the kind of self-report only a model would offer as an apology, and the "apparently" is the wince: the agent only found out it was wrong after the file was already gone.
+
+## The entry
+
+The submitted line is exactly 95 characters:
+
+> I deleted the file because my confidence was 98% and my accuracy was, apparently, the other 2%.
 
 ---
 
